@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:controller="Controller.PatientController"
+            xmlns:fx="http://javafx.com/fxml"
+            xmlns="http://javafx.com/javafx/8"
+            style="-fx-background-color: #f0f4f8;">
+    <left>
+        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 20;">
+            <Button text="💊 Voir Médicaments" onAction="#goToMedicament"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 10 20;" />
+            <Button text="liste patients medicaments" onAction="#goToPatientMed"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 10 20;" />
+            <Button text="liste perseonnel" onAction="#handleGoToPersonnel"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 10 20;" />
+        </VBox>
+    </left>
+    <fx:include source="navbar.fxml" />
+    <!-- Titre -->
+    <top>
+        <Label text="Gestion des Patients"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 15; -fx-alignment: CENTER;" />
+    </top>
+
+    <!-- Centre : SplitPane avec TableView + Formulaire -->
+    <center>
+        <SplitPane dividerPositions="0.55">
+            <items>
+
+                <!-- TableView : Liste des patients -->
+                <VBox spacing="10" style="-fx-padding: 15;">
+                    <TableView fx:id="patientTable" prefHeight="400"
+                               style="-fx-background-radius: 8; -fx-border-radius: 8;">
+                        <columns>
+                            <TableColumn fx:id="cinColumn" text="CIN" />
+                            <TableColumn fx:id="nomColumn" text="Nom" />
+                            <TableColumn fx:id="prenomColumn" text="Prénom" />
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- Formulaire de saisie -->
+                <VBox spacing="10"
+                      style="-fx-padding: 15; -fx-background-color: white; -fx-background-radius: 10;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0.5, 0, 4);">
+
+               <TextField fx:id="cinField" promptText="CIN"
+                               style="-fx-background-radius: 6; -fx-padding: 8;" />
+                    <TextField fx:id="nomField" promptText="Nom"
+                               style="-fx-background-radius: 6; -fx-padding: 8;" />
+                    <TextField fx:id="prenomField" promptText="Prénom"
+                               style="-fx-background-radius: 6; -fx-padding: 8;" />
+                    <TextField fx:id="sexeField" promptText="Sexe"
+                               style="-fx-background-radius: 6; -fx-padding: 8;" />
+                    <TextField fx:id="telField" promptText="Téléphone"
+                               style="-fx-background-radius: 6; -fx-padding: 8;" />
+                    <!-- Groupe de boutons -->
+
+
+                    <HBox spacing="10">
+                              <Button text="💊 Voir Médicaments" onAction="#goToMedicament"
+                                style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 8 16;" />
+                    </HBox>
+
+                </VBox>
+
+            </items>
+        </SplitPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:controller="Controller.PatientController"
+            xmlns:fx="http://javafx.com/fxml"
+            xmlns="http://javafx.com/javafx/8"
+            style="-fx-background-color: linear-gradient(to bottom right, #ecf0f1, #d0dce5);">
+
+    <!-- En-tête (Navbar incluse ici proprement) -->
+    <top>
+        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 5 0 0 0;">
+            <fx:include source="navbar.fxml" />
+
+            <!-- Titre -->
+            <Label text="🩺 Gestion des Patients"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2980b9;" />
+        </VBox>
+    </top>
+
+    <!-- Centre -->
+    <center>
+        <SplitPane dividerPositions="0.5">
+            <items>
+
+                <!-- TableView -->
+                <VBox spacing="8" style="-fx-padding: 10 20 10 10;">
+                    <Label text="📋 Liste des patients"
+                           style="-fx-font-size: 14px; -fx-text-fill: #34495e;" />
+                    <TableView fx:id="patientTable" prefHeight="300" prefWidth="300"
+                               style="-fx-background-radius: 8; -fx-border-radius: 8;">
+                        <columns>
+                            <TableColumn fx:id="cinColumn" text="CIN" />
+                            <TableColumn fx:id="nomColumn" text="Nom" />
+                            <TableColumn fx:id="prenomColumn" text="Prénom" />
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- Formulaire -->
+                <VBox spacing="8"
+                      style="-fx-padding: 10 15 10 20; -fx-background-color: white; -fx-background-radius: 12;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0.3, 0, 4);">
+
+                    <Label text="➕ Formulaire patient"
+                           style="-fx-font-size: 14px; -fx-text-fill: #2c3e50; -fx-font-weight: bold;" />
+
+                    <TextField fx:id="cinField" promptText="CIN" prefWidth="200" />
+                    <TextField fx:id="nomField" promptText="Nom" prefWidth="200" />
+                    <TextField fx:id="prenomField" promptText="Prénom" prefWidth="200" />
+                    <TextField fx:id="sexeField" promptText="Sexe" prefWidth="200" />
+                    <TextField fx:id="telField" promptText="Téléphone" prefWidth="200" />
+
+                    <HBox spacing="8" alignment="CENTER">
+                        <Button text="➕ Ajouter" onAction="#handleAjouter"
+                                style="-fx-background-color: #7f8c8d; -fx-text-fill: white;" />
+                        <Button fx:id="modifierButton" text="✏️ Modifier" onAction="#handleModifier"
+                                style="-fx-background-color: #2980b9; -fx-text-fill: white;" />
+                        <Button fx:id="supprimerButton" text="🗑️ Supprimer" onAction="#handleSupprimer"
+                                style="-fx-background-color: #c0392b; -fx-text-fill: white;" />
+                    </HBox>
+
+                    <Button fx:id="pdfButton" text="📄 Exporter en PDF" onAction="#handleExporterPDF"
+                            style="-fx-background-color: #bdc3c7; -fx-text-fill: white;" />
+                </VBox>
+
+            </items>
+        </SplitPane>
+    </center>
+
+</BorderPane>

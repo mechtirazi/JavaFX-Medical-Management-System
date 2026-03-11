@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<AnchorPane fx:controller="Controller.LoginController"
+            xmlns:fx="http://javafx.com/fxml"
+            prefWidth="600" prefHeight="400"
+            style="-fx-background-color: linear-gradient(to bottom right, #6a11cb, #2575fc);">
+
+    <VBox layoutX="150" layoutY="80" spacing="20" alignment="CENTER"
+          style="-fx-background-color: white;
+                 -fx-padding: 40;
+                 -fx-background-radius: 25;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0.25, 0, 5);">
+
+        <Label text="Espace Patient"
+               style="-fx-font-size: 26px;
+                      -fx-text-fill: #6a11cb;
+                      -fx-font-weight: bold;" />
+
+        <VBox spacing="10" alignment="CENTER_LEFT" prefWidth="300">
+            <Label text="Nom d'utilisateur"
+                   style="-fx-text-fill: #5c5c5c; -fx-font-size: 14px;" />
+            <TextField fx:id="usernameField" promptText="Nom d'utilisateur"
+                       style="-fx-background-color: #f0f2f5;
+                              -fx-background-radius: 8;
+                              -fx-border-radius: 8;
+                              -fx-border-color: #dcdde1;
+                              -fx-padding: 10;
+                              -fx-font-size: 14px;" />
+        </VBox>
+
+        <VBox spacing="10" alignment="CENTER_LEFT" prefWidth="300">
+            <Label text="Mot de passe"
+                   style="-fx-text-fill: #5c5c5c; -fx-font-size: 14px;" />
+            <PasswordField fx:id="passwordField" promptText="Mot de passe"
+                           style="-fx-background-color: #f0f2f5;
+                                  -fx-background-radius: 8;
+                                  -fx-border-radius: 8;
+                                  -fx-border-color: #dcdde1;
+                                  -fx-padding: 10;
+                                  -fx-font-size: 14px;" />
+        </VBox>
+
+        <Button text="Connexion" onAction="#handleLogin"
+                style="-fx-background-color: #6a11cb;
+                       -fx-text-fill: white;
+                       -fx-background-radius: 8;
+                       -fx-font-weight: bold;
+                       -fx-font-size: 15px;
+                       -fx-padding: 10 30;" />
+    </VBox>
+</AnchorPane>

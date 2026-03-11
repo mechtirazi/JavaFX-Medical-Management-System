@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.Pane?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="Controller.PatientMedController" style="-fx-padding: 20;">
+
+    <!-- Inclusion de la barre de navigation -->
+    <fx:include source="navbar.fxml" />
+
+    <!-- Titre de la page -->
+    <Label text="Liste Patient-Médicament" style="-fx-font-size: 18px;" />
+
+    <!-- Table des relations patient-médicament -->
+    <TableView fx:id="tablePM" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="refMedColumn" text="Réf Médicament" />
+            <TableColumn fx:id="cinPatColumn" text="CIN Patient" />
+        </columns>
+    </TableView>
+
+    <!-- Formulaire -->
+    <HBox spacing="10">
+        <ComboBox fx:id="refMedComboBox" promptText="Réf Médicament" prefWidth="150" />
+        <ComboBox fx:id="cinPatComboBox" promptText="CIN Patient" prefWidth="150" />
+
+        <Button text="➕ Ajouter" onAction="#handleAjouter"
+                style="-fx-background-color: #7f8c8d; -fx-text-fill: white;" />
+        <Button fx:id="modifierButton" text="✏️ Modifier" onAction="#handlemodif"
+                style="-fx-background-color: #2980b9; -fx-text-fill: white;" />
+        <Button fx:id="supprimerButton" text="🗑️ Supprimer" onAction="#handlesupprimer"
+                style="-fx-background-color: #c0392b; -fx-text-fill: white;" />
+
+        <Region HBox.hgrow="ALWAYS" />
+
+    </HBox>
+</VBox>
